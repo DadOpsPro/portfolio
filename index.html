@@ -7,7 +7,6 @@
     <title>Chris Clark | Software Engineer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3C/svg%3E">
-    <noscript><style>.workflow-panel[hidden]{display:block !important}</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -87,7 +86,7 @@
                     </p>
                     <p>
                         I ship modern enterprise Java and Spring Boot, automate security work, and use Claude Code
-                        with explicit guardrails, and I still maintain legacy systems where they are the pragmatic
+                        in a structured way. I still maintain legacy systems where they are the pragmatic
                         choice. Solving the problem matters more than the age of the stack. I'm currently pursuing a
                         B.S. in Information Technology at Liberty University.
                     </p>
@@ -115,471 +114,38 @@
         <div class="container">
             <h2 class="section-title">AI Engineering Workflow</h2>
             <p class="section-intro">
-                Four stages of the Claude Code workflow used on real tickets: an isolated <code>/ticket</code> pipeline,
-                deterministic Node.js hooks, reviewers that do not grade their own work, and Playwright tests traced
-                to JSON requirements. This explorer runs entirely in the browser. It does not call an API.
+                Claude Code is part of the daily engineering work, used in a structured way.
+                Open a step to see how that stays disciplined.
             </p>
-            <div class="workflow-shell">
-                <div class="workflow-tabs" id="workflow-tabs" role="tablist" aria-label="Workflow stages">
-                    <button class="workflow-tab" id="tab-ticket" type="button" role="tab" aria-selected="true" aria-controls="panel-ticket" tabindex="0">
-                        <span class="workflow-tab-kicker">01</span>
-                        <span class="workflow-tab-label">/ticket pipeline</span>
-                    </button>
-                    <button class="workflow-tab" id="tab-hooks" type="button" role="tab" aria-selected="false" aria-controls="panel-hooks" tabindex="-1">
-                        <span class="workflow-tab-kicker">02</span>
-                        <span class="workflow-tab-label">Safety hooks</span>
-                    </button>
-                    <button class="workflow-tab" id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
-                        <span class="workflow-tab-kicker">03</span>
-                        <span class="workflow-tab-label">Independent review</span>
-                    </button>
-                    <button class="workflow-tab" id="tab-trace" type="button" role="tab" aria-selected="false" aria-controls="panel-trace" tabindex="-1">
-                        <span class="workflow-tab-kicker">04</span>
-                        <span class="workflow-tab-label">Playwright traces</span>
-                    </button>
-                </div>
-
-                <div class="workflow-panel" id="panel-ticket" role="tabpanel" aria-labelledby="tab-ticket">
-                    <p class="panel-lead">
-                        <code>/ticket</code> opens a git worktree away from the main checkout, writes <code>PROGRESS.md</code>
-                        outside the chat, and syncs that file with git and Jira so a later session can cold-resume.
-                        Coding stays locked until a person approves. This page only simulates that state.
-                    </p>
-                    <div class="pipeline-layout">
-                        <div>
-                            <p id="ticket-log" class="ticket-log" data-tone="idle">Run /ticket to open an isolated worktree and write PROGRESS.md. Coding stays locked until a person approves.</p>
-                            <div class="gate-actions">
-                                <button class="wf-btn primary" id="ticket-start" type="button">Run /ticket</button>
-                                <button class="wf-btn approve" id="ticket-approve" type="button" disabled>Approve implementation</button>
-                                <button class="wf-btn" id="ticket-resume" type="button" disabled>Cold-resume from PROGRESS.md</button>
-                                <button class="wf-btn" id="ticket-reset" type="button">Reset</button>
-                            </div>
-                            <ol class="pipeline-steps">
-                                <li class="pipeline-step" id="step-worktree">
-                                    <span class="step-index">01</span>
-                                    <span class="step-copy">
-                                        <strong>Git worktree</strong>
-                                        <span class="step-detail">Separate checkout. The main working tree stays untouched.</span>
-                                    </span>
-                                    <span class="step-state" data-state="wait">Waiting</span>
-                                </li>
-                                <li class="pipeline-step" id="step-progress">
-                                    <span class="step-index">02</span>
-                                    <span class="step-copy">
-                                        <strong>PROGRESS.md</strong>
-                                        <span class="step-detail">External tracker, synced with git and Jira, for a cold resume.</span>
-                                    </span>
-                                    <span class="step-state" data-state="wait">Waiting</span>
-                                </li>
-                                <li class="pipeline-step" id="step-approval">
-                                    <span class="step-index">03</span>
-                                    <span class="step-copy">
-                                        <strong>Human approval</strong>
-                                        <span class="step-detail">Explicit gate. The agent does not start coding before this.</span>
-                                    </span>
-                                    <span class="step-state" data-state="wait">Waiting</span>
-                                </li>
-                                <li class="pipeline-step" id="step-coding">
-                                    <span class="step-index">04</span>
-                                    <span class="step-copy">
-                                        <strong>Code on the branch</strong>
-                                        <span class="step-detail">Unlocked only after approval, and only on the ticket branch.</span>
-                                    </span>
-                                    <span class="step-state" data-state="locked">Locked</span>
-                                </li>
-                            </ol>
-                        </div>
-                        <div class="file-frame">
-                            <div class="file-chip"><span>PROGRESS.md</span><span>Outside the chat</span></div>
-                            <pre id="progress-doc" class="code-block"># PROGRESS.md
-status: empty
-jira: (none)
-git: (none)
-worktree: (none)
-approval: (none)
-resume: a new session reads this file, not the chat</pre>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workflow-panel" id="panel-hooks" role="tabpanel" aria-labelledby="tab-hooks" hidden>
-                    <p class="panel-lead">
-                        Node.js <code>PreToolUse</code> and <code>Stop</code> hooks (<code>guard-git.js</code>,
-                        <code>guard-aws.js</code>, <code>progress-stop.js</code>) allow or block before the tool runs,
-                        or before the session ends. The same command always gets the same verdict. Pick one to test it.
-                        Nothing here executes git or AWS.
-                    </p>
-                    <div class="selectable" id="guard-demo">
-                        <div class="sr-only" data-live aria-live="polite"></div>
-                        <h3 class="group-label">guard-git.js · PreToolUse</h3>
-                        <div class="option-list">
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="push">
-                                <span>
-                                    <span class="scenario-title">Push the branch</span>
-                                    <code class="scenario-cmd">git push origin HEAD</code>
-                                </span>
-                            </label>
-                            <article class="detail tone-block" data-for="push" data-announce="Blocked by guard-git.js on PreToolUse. git push is rejected before it runs. Publishing stays with a person.">
-                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
-                                <p>Push is rejected before git runs. Publishing the branch stays with a person.</p>
-                            </article>
-
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="commit-main">
-                                <span>
-                                    <span class="scenario-title">Commit on main</span>
-                                    <code class="scenario-cmd">git commit -m "update report"</code>
-                                    <span class="scenario-context">Current branch: main</span>
-                                </span>
-                            </label>
-                            <article class="detail tone-block" data-for="commit-main" data-announce="Blocked by guard-git.js on PreToolUse. A commit on main is rejected. Work stays on the ticket worktree.">
-                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
-                                <p>A commit on main is rejected. Work happens on the isolated ticket branch, not on main.</p>
-                            </article>
-
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="claude-path">
-                                <span>
-                                    <span class="scenario-title">Commit .claude/</span>
-                                    <code class="scenario-cmd">git add .claude/settings.local.json</code>
-                                </span>
-                            </label>
-                            <article class="detail tone-block" data-for="claude-path" data-announce="Blocked by guard-git.js on PreToolUse. Paths under .claude/ cannot be committed.">
-                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
-                                <p>Paths under <code>.claude/</code> are rejected. Local agent settings stay out of the repository.</p>
-                            </article>
-
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="scoped-edit">
-                                <span>
-                                    <span class="scenario-title">Scoped edit on the ticket branch</span>
-                                    <code class="scenario-cmd">edit src/main/java/payments/ContestedReturnReport.java</code>
-                                    <span class="scenario-context">Branch: ticket/example-1042 (illustrative)</span>
-                                </span>
-                            </label>
-                            <article class="detail tone-allow" data-for="scoped-edit" data-announce="Allowed. guard-git.js does not block a scoped edit on the ticket branch. It is not a push, not main, and not .claude/.">
-                                <p class="verdict-kicker"><span class="verdict-label allow">Allowed</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
-                                <p>A scoped source edit on the ticket branch is allowed. It is not a push, not a commit to main, and not a path under <code>.claude/</code>.</p>
-                            </article>
-                        </div>
-
-                        <h3 class="group-label">guard-aws.js · PreToolUse</h3>
-                        <div class="option-list">
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="aws-mutate">
-                                <span>
-                                    <span class="scenario-title">AWS or infrastructure mutation</span>
-                                    <code class="scenario-cmd">terraform apply -auto-approve</code>
-                                </span>
-                            </label>
-                            <article class="detail tone-block" data-for="aws-mutate" data-announce="Blocked by guard-aws.js on PreToolUse. AWS and infrastructure mutations are rejected before they run.">
-                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-aws.js</span><span class="hook-event">PreToolUse</span></p>
-                                <p>AWS and infrastructure mutations, including a Terraform apply, are rejected before the command runs.</p>
-                            </article>
-                        </div>
-
-                        <h3 class="group-label">Test commands · not a publish or an infra change</h3>
-                        <div class="option-list">
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="run-tests">
-                                <span>
-                                    <span class="scenario-title">Run Playwright tests</span>
-                                    <code class="scenario-cmd">npx playwright test</code>
-                                </span>
-                            </label>
-                            <article class="detail tone-allow" data-for="run-tests" data-announce="Allowed. Test commands such as Playwright and JUnit are not blocked. They are not a push and not an infrastructure change.">
-                                <p class="verdict-kicker"><span class="verdict-label allow">Allowed</span><span class="hook-event">PreToolUse</span></p>
-                                <p>Test commands such as Playwright and JUnit are allowed. They do not publish commits and they do not change infrastructure.</p>
-                            </article>
-                        </div>
-
-                        <h3 class="group-label">progress-stop.js · Stop</h3>
-                        <div class="option-list">
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="stop-stale">
-                                <span>
-                                    <span class="scenario-title">Stop with a stale tracker</span>
-                                    <code class="scenario-cmd">stop session</code>
-                                    <span class="scenario-context">PROGRESS.md is behind the latest git state</span>
-                                </span>
-                            </label>
-                            <article class="detail tone-block" data-for="stop-stale" data-announce="Blocked by progress-stop.js on Stop. The session cannot end until PROGRESS.md matches git and Jira.">
-                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">progress-stop.js</span><span class="hook-event">Stop</span></p>
-                                <p>The Stop hook will not end the session until <code>PROGRESS.md</code> matches git and Jira. Otherwise the next session cannot cold-resume.</p>
-                            </article>
-
-                            <label class="option">
-                                <input type="radio" name="hook-scenario" value="stop-synced">
-                                <span>
-                                    <span class="scenario-title">Stop after the tracker is synced</span>
-                                    <code class="scenario-cmd">stop session</code>
-                                    <span class="scenario-context">PROGRESS.md matches git and Jira</span>
-                                </span>
-                            </label>
-                            <article class="detail tone-allow" data-for="stop-synced" data-announce="Allowed by progress-stop.js on Stop. PROGRESS.md matches git and Jira, so the session can end and a later one can cold-resume.">
-                                <p class="verdict-kicker"><span class="verdict-label allow">Allowed</span><span class="hook-name">progress-stop.js</span><span class="hook-event">Stop</span></p>
-                                <p>The tracker matches git and Jira, including when the recorded state is still "waiting on approval." The session can end. The next one reads <code>PROGRESS.md</code> and continues.</p>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workflow-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
-                    <p class="panel-lead">
-                        The builder writes the change, then stops. Review starts in a fresh context, so the builder never
-                        grades its own work. <code>verify-mechanical.js</code> is a deterministic Node script, not a model.
-                        The diff below is an illustration, not a Federal Reserve commit.
-                    </p>
-                    <ol class="handoff">
-                        <li>
-                            <strong>Builder</strong>
-                            <span>Writes the change in the worktree. Does not grade it.</span>
-                        </li>
-                        <li>
-                            <strong>Fresh context</strong>
-                            <span>Reviewers do not inherit the builder's chat.</span>
-                        </li>
-                        <li>
-                            <strong>Review</strong>
-                            <span>Spec, security, parity, then a deterministic script.</span>
-                        </li>
-                    </ol>
-                    <div class="review-layout">
-                        <div class="review-diff">
-                            <h3>Example diff</h3>
-                            <p class="diff-note">Illustrative branch <code>ticket/example-1042</code>. Not from a Federal Reserve repository.</p>
-                            <pre class="code-block">src/main/java/payments/ContestedReturnReport.java
-+ include contested returns the report used to skip
-
-pom.xml
-+ org.apache.commons:commons-lang3
-
-src/main/resources/application.yml
-+ oauth2 client registration
-
-src/test/java/payments/ContestedReturnReportTest.java
-+ the contested return appears in the report
-  no test for an unauthenticated caller</pre>
-                        </div>
-                        <div class="selectable" id="review-demo">
-                            <div class="sr-only" data-live aria-live="polite"></div>
-                            <div class="option-list" role="radiogroup" aria-label="Independent reviewers">
-                                <label class="option">
-                                    <input type="radio" name="reviewer" value="spec">
-                                    <span>
-                                        <span class="scenario-title">code-review-spec</span>
-                                        <span class="scenario-context">Fresh context. Diff against the approved spec.</span>
-                                    </span>
-                                </label>
-                                <article class="detail" data-for="spec" data-announce="code-review-spec, fresh context. The report change matches the ticket. The OAuth client registration is not in the spec and would be sent back.">
-                                    <h3>code-review-spec</h3>
-                                    <p>Reads the approved ticket and the diff from a fresh context. Checks that the change does what was asked, and that extra behavior was not folded in after approval.</p>
-                                    <p><strong>Example finding:</strong> the report query matches the contested-return gap. The new OAuth client registration is not in the spec, so that part would be sent back.</p>
-                                </article>
-
-                                <label class="option">
-                                    <input type="radio" name="reviewer" value="appsec">
-                                    <span>
-                                        <span class="scenario-title">security-reviewer / appsec-review</span>
-                                        <span class="scenario-context">Trust boundaries, dependencies, config, negative tests.</span>
-                                    </span>
-                                </label>
-                                <article class="detail" data-for="appsec" data-announce="security-reviewer and appsec-review, fresh context. Checks trust boundaries, dependencies, config, and missing negative security tests against OWASP ASVS, CWE Top 25, OWASP Top 10, and NIST SSDF.">
-                                    <h3>security-reviewer / appsec-review</h3>
-                                    <p>Fresh context. Reviews the diff for trust boundaries, dependencies, configuration, and missing negative security tests.</p>
-                                    <p class="standards-label">Checked against</p>
-                                    <div class="project-tech">
-                                        <span class="tech-tag">OWASP ASVS</span>
-                                        <span class="tech-tag">CWE Top 25</span>
-                                        <span class="tech-tag">OWASP Top 10</span>
-                                        <span class="tech-tag">NIST SSDF</span>
-                                    </div>
-                                    <ul>
-                                        <li>Trust boundary: <code>application.yml</code> adds an OAuth client. Confirm it cannot widen access.</li>
-                                        <li>Dependency: <code>commons-lang3</code> is new and gets the same review as product code.</li>
-                                        <li>Tests: the new test covers the happy path only. A negative test for an unauthenticated caller is missing.</li>
-                                    </ul>
-                                </article>
-
-                                <label class="option">
-                                    <input type="radio" name="reviewer" value="parity">
-                                    <span>
-                                        <span class="scenario-title">parity-checker</span>
-                                        <span class="scenario-context">Ticket, PROGRESS.md, and the diff still agree.</span>
-                                    </span>
-                                </label>
-                                <article class="detail" data-for="parity" data-announce="parity-checker. The ticket, PROGRESS.md, and the diff must describe the same work. The OAuth registration has no line in the tracker.">
-                                    <h3>parity-checker</h3>
-                                    <p>Checks that the ticket, <code>PROGRESS.md</code>, and the diff still describe the same work. Drift between those artifacts fails the check.</p>
-                                    <p><strong>Example finding:</strong> the tracker records the contested-return report. The OAuth registration has no matching line. Parity fails until that scope is explained or removed.</p>
-                                </article>
-
-                                <label class="option">
-                                    <input type="radio" name="reviewer" value="mechanical">
-                                    <span>
-                                        <span class="scenario-title">verify-mechanical.js</span>
-                                        <span class="scenario-context">Deterministic script. Same diff, same result.</span>
-                                    </span>
-                                </label>
-                                <article class="detail" data-for="mechanical" data-announce="verify-mechanical.js is a Node script, not a model. The same diff always produces the same result. Judgment stays with the reviewers.">
-                                    <h3>verify-mechanical.js</h3>
-                                    <p>A Node script, not a model. It does not interpret the ticket. Given the same diff, it returns the same result every time. It runs beside the reviewers so a mechanical check is not left to a prompt.</p>
-                                    <p><strong>Example result:</strong> the script finished. Running it again on this diff does not change the outcome. Judgment stays with the reviewers above.</p>
-                                </article>
-                            </div>
-                            <p class="panel-placeholder">Select a reviewer. The builder is not in this list.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workflow-panel" id="panel-trace" role="tabpanel" aria-labelledby="tab-trace" hidden>
-                    <p class="panel-lead">
-                        A business use case is written as structured JSON. The Playwright test uses the same id, so a
-                        regression traces back to the requirement. These three cases illustrate that shape. They are
-                        not files from a bank repository.
-                    </p>
-                    <div class="selectable" id="trace-demo">
-                        <div class="sr-only" data-live aria-live="polite"></div>
-                        <div class="option-list option-list-row" role="radiogroup" aria-label="Business use cases">
-                            <label class="option">
-                                <input type="radio" name="usecase" value="cpa" checked>
-                                <span class="scenario-title">Activation request</span>
-                            </label>
-                            <label class="option">
-                                <input type="radio" name="usecase" value="fedwire">
-                                <span class="scenario-title">Missed Fedwire payment</span>
-                            </label>
-                            <label class="option">
-                                <input type="radio" name="usecase" value="returns">
-                                <span class="scenario-title">Contested return</span>
-                            </label>
-                        </div>
-
-                        <article class="detail" data-for="cpa" data-announce="Use case UC-CPA-01. Accept a Creditor Payment Activation Request. The JSON id matches the Playwright test title.">
-                            <div class="trace-columns">
-                                <div>
-                                    <h3>Use case</h3>
-                                    <p class="trace-id">UC-CPA-01</p>
-                                    <p>An operations user submits a valid ISO 20022 Creditor Payment Activation Request. The request is accepted, and exactly one payment record exists.</p>
-                                </div>
-                                <div>
-                                    <h3>JSON requirements</h3>
-                                    <pre class="code-block">{
-  "id": "UC-CPA-01",
-  "title": "Accept a Creditor Payment Activation Request",
-  "actor": "Operations user",
-  "preconditions": [
-    "User is authenticated",
-    "Request is a valid ISO 20022 Creditor Payment Activation Request"
-  ],
-  "steps": [
-    "Submit the activation request",
-    "Open the payment record"
-  ],
-  "expect": [
-    "The request is accepted",
-    "A single payment record exists"
-  ]
-}</pre>
-                                </div>
-                                <div>
-                                    <h3>Playwright test</h3>
-                                    <pre class="code-block">test("UC-CPA-01 Accept a Creditor Payment Activation Request")
-
-precondition  User is authenticated
-precondition  Valid ISO 20022 Creditor Payment Activation Request
-step          Submit the activation request
-step          Open the payment record
-expect        The request is accepted
-expect        A single payment record exists</pre>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="detail" data-for="fedwire" data-announce="Use case UC-FEDWIRE-02. A proactive control flags a Fedwire payment that would have been missed. The JSON id matches the Playwright test title.">
-                            <div class="trace-columns">
-                                <div>
-                                    <h3>Use case</h3>
-                                    <p class="trace-id">UC-FEDWIRE-02</p>
-                                    <p>A Fedwire payment would have been missed. The proactive control flags it, and the flag identifies that payment.</p>
-                                </div>
-                                <div>
-                                    <h3>JSON requirements</h3>
-                                    <pre class="code-block">{
-  "id": "UC-FEDWIRE-02",
-  "title": "Proactive control flags a Fedwire payment that would have been missed",
-  "actor": "Operations user",
-  "preconditions": [
-    "A Fedwire payment is at risk of being missed",
-    "The proactive control is enabled"
-  ],
-  "steps": [
-    "Run the proactive control for that payment",
-    "Open the control result"
-  ],
-  "expect": [
-    "The payment is flagged before it is missed",
-    "The flag identifies the payment"
-  ]
-}</pre>
-                                </div>
-                                <div>
-                                    <h3>Playwright test</h3>
-                                    <pre class="code-block">test("UC-FEDWIRE-02 Proactive control flags a Fedwire payment that would have been missed")
-
-precondition  A Fedwire payment is at risk of being missed
-precondition  The proactive control is enabled
-step          Run the proactive control for that payment
-step          Open the control result
-expect        The payment is flagged before it is missed
-expect        The flag identifies the payment</pre>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="detail" data-for="returns" data-announce="Use case UC-RETURN-03. A contested return is present on the report. The JSON id matches the Playwright test title.">
-                            <div class="trace-columns">
-                                <div>
-                                    <h3>Use case</h3>
-                                    <p class="trace-id">UC-RETURN-03</p>
-                                    <p>A contested return that used to be omitted is generated onto the report. The reporting gap for that return is closed.</p>
-                                </div>
-                                <div>
-                                    <h3>JSON requirements</h3>
-                                    <pre class="code-block">{
-  "id": "UC-RETURN-03",
-  "title": "Contested return is present on the report",
-  "actor": "Operations user",
-  "preconditions": [
-    "A contested return exists",
-    "That return was omitted from the report before the fix"
-  ],
-  "steps": [
-    "Generate the contested return report",
-    "Find the return on the report"
-  ],
-  "expect": [
-    "The contested return is listed",
-    "The reporting gap for that return is closed"
-  ]
-}</pre>
-                                </div>
-                                <div>
-                                    <h3>Playwright test</h3>
-                                    <pre class="code-block">test("UC-RETURN-03 Contested return is present on the report")
-
-precondition  A contested return exists
-precondition  That return was omitted before the fix
-step          Generate the contested return report
-step          Find the return on the report
-expect        The contested return is listed
-expect        The reporting gap for that return is closed</pre>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
+            <div class="practice-list">
+                <details class="practice" open>
+                    <summary>
+                        <span class="practice-index">01</span>
+                        <span class="practice-title">Isolated work</span>
+                    </summary>
+                    <p>Work starts on its own branch, separate from the main line. A person approves the approach before any changes are made.</p>
+                </details>
+                <details class="practice">
+                    <summary>
+                        <span class="practice-index">02</span>
+                        <span class="practice-title">Guardrails</span>
+                    </summary>
+                    <p>Automated checks prevent unsafe actions. Everyday edits and tests can proceed. Decisions that should stay with a person are left to them.</p>
+                </details>
+                <details class="practice">
+                    <summary>
+                        <span class="practice-index">03</span>
+                        <span class="practice-title">Independent review</span>
+                    </summary>
+                    <p>Before a merge, a separate review looks at code quality and security. The assistant that wrote the change does not grade its own work.</p>
+                </details>
+                <details class="practice">
+                    <summary>
+                        <span class="practice-index">04</span>
+                        <span class="practice-title">Traceable tests</span>
+                    </summary>
+                    <p>AI helps turn a business use case into an automated regression test that stays tied to that requirement.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -823,7 +389,7 @@ expect        The reporting gap for that return is closed</pre>
                         <ul>
                             <li>Eliminated manual regression for 40+ reports with Java, Cucumber, and Selenium</li>
                             <li>Integrated automated API tests into CI/CD with JUnit5 and Docker</li>
-                            <li>Added Playwright regression testing to CI/CD, driven by structured requirements</li>
+                            <li>Added Playwright regression testing to CI/CD</li>
                         </ul>
                     </div>
                     <div class="project-tech">
