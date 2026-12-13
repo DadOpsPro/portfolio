@@ -129,31 +129,6 @@ window.addEventListener('load', () => {
     document.body.classList.add('loaded');
 });
 
-const themeSelect = document.getElementById('theme-select');
-const themes = ['harbor', 'slate', 'amber', 'indigo'];
-try {
-    const storedTheme = localStorage.getItem('portfolio-theme');
-    if (themes.includes(storedTheme)) {
-        document.documentElement.dataset.theme = storedTheme;
-        if (themeSelect) themeSelect.value = storedTheme;
-    }
-} catch (err) {
-    // Storage can be unavailable. The default palette still applies.
-}
-if (!document.documentElement.dataset.theme) {
-    document.documentElement.dataset.theme = 'harbor';
-}
-if (themeSelect) {
-    themeSelect.addEventListener('change', () => {
-        document.documentElement.dataset.theme = themeSelect.value;
-        try {
-            localStorage.setItem('portfolio-theme', themeSelect.value);
-        } catch (err) {
-            // The choice still applies for this visit.
-        }
-    });
-}
-
 const skillStatus = document.getElementById('skill-status');
 const filterTargets = document.querySelectorAll('.filter-target');
 let activeSkill = '';
