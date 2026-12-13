@@ -3,33 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Chris Clark - Software Engineer with 9+ years at Federal Reserve Bank. Java, AWS, CI/CD. Military veteran pursuing BS in IT. Building secure, scalable enterprise solutions.">
+    <meta name="description" content="Chris Clark - Software Engineer with 10+ years at the Federal Reserve Bank of Kansas City (2016-Present). Java, Spring Boot, security automation, and agentic engineering workflows.">
     <title>Chris Clark | Software Engineer</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3C/svg%3E">
+    <noscript><style>.workflow-panel[hidden]{display:block !important}</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Navigation -->
     <nav id="navbar">
         <div class="nav-container">
             <div class="nav-brand">Chris Clark</div>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="#about">About</a></li>
+                <li><a href="#workflow">Workflow</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#awards">Awards</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button class="hamburger" id="hamburger">
+            <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
     </nav>
+
+    <main id="main">
 
     <!-- Hero Section -->
     <section id="hero">
@@ -38,23 +44,23 @@
                 <h1 class="hero-title">Chris Clark</h1>
                 <h2 class="hero-subtitle">Software Engineer</h2>
                 <p class="hero-description">
-                    Software engineer with a unique blend of military precision and modern development expertise. 
-                    9+ years crafting enterprise Java applications at the Federal Reserve, backed by 10 years of 
-                    U.S. Air Force leadership. Currently pursuing a second B.S. in Information Technology while 
-                    specializing in cloud architecture and security automation.
+                    Software engineer with a blend of military precision and modern development expertise.
+                    10+ years building enterprise payment systems at the Federal Reserve Bank of Kansas City,
+                    backed by 10 years of U.S. Air Force leadership. Pursuing a B.S. in Information Technology
+                    while shipping Spring Boot services, security automation, and AI-assisted engineering.
                 </p>
                 <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    <a href="#workflow" class="btn btn-primary">Explore the Workflow</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
-                        <span class="stat-number">9+</span>
-                        <span class="stat-label">Years in IT</span>
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Years at the Bank</span>
                     </div>
                     <div class="stat">
                         <span class="stat-number">3</span>
-                        <span class="stat-label">Degrees (+ Certs)</span>
+                        <span class="stat-label">Certifications</span>
                     </div>
                 </div>
             </div>
@@ -68,24 +74,22 @@
             <div class="about-content">
                 <div class="about-text">
                     <p>
-                        I'm a software engineer at the Federal Reserve Bank of Kansas City with a unique 
-                        blend of military precision and modern software development expertise. My career spans from 
-                        maintaining F-15 and B-2 avionics systems in the U.S. Air Force to crafting enterprise-grade 
-                        Java applications that serve thousands of users.
+                        I'm a software engineer at the Federal Reserve Bank of Kansas City (2016-Present) with a
+                        blend of military precision and modern software development expertise. My career spans from
+                        maintaining F-15 and B-2 avionics systems in the U.S. Air Force to building enterprise
+                        payment applications that serve thousands of users.
                     </p>
                     <p>
-                        With 9+ years in IT and software engineering, I specialize in building secure, scalable 
-                        solutions with a focus on identity and access management, cloud architecture, and automation. 
-                        My recent work includes implementing OAuth 2.0 authentication flows, developing CI/CD pipelines, 
-                        and creating tools that enhance security operations and vulnerability management.
+                        With 10+ years at the Bank, I build production payment applications in Java and Spring Boot,
+                        with Python, SQL, Docker, Maven, GitLab CI/CD, and AWS in the same toolchain. That work includes
+                        ISO 20022 payment updates, SailPoint and OAuth 2.0 authentication for 20,000+ users, and
+                        security automation around SAST findings.
                     </p>
                     <p>
-                        I'm a lifelong learner who thrives on mastering both legacy and cutting-edge technologies. 
-                        Whether it's maintaining Java 8 applications with JSP pages or leveraging AI to build 
-                        standalone support tools, I embrace every opportunity to expand my skillset. Currently 
-                        pursuing a second Bachelor's degree in Information Technology at Liberty University, I'm 
-                        committed to staying current while respecting the value of proven technologies. Age doesn't 
-                        define a technology's worth - solving problems does.
+                        I ship modern enterprise Java and Spring Boot, automate security work, and use Claude Code
+                        with explicit guardrails, and I still maintain legacy systems where they are the pragmatic
+                        choice. Solving the problem matters more than the age of the stack. I'm currently pursuing a
+                        B.S. in Information Technology at Liberty University.
                     </p>
                 </div>
                 <div class="about-highlights">
@@ -95,11 +99,485 @@
                     </div>
                     <div class="highlight-card">
                         <h3>🏦 Financial Sector</h3>
-                        <p>9+ years at the Federal Reserve Bank, developing mission-critical payment systems</p>
+                        <p>10+ years at the Federal Reserve Bank of Kansas City (2016-Present), building mission-critical payment systems</p>
                     </div>
                     <div class="highlight-card">
                         <h3>🎓 Continuous Learning</h3>
-                        <p>MBA plus pursuing 2nd B.S. in IT - passionate about mastering technologies from legacy to AI</p>
+                        <p>MBA, with a B.S. in Information Technology in progress. Day-to-day work spans Spring Boot, security automation, and agentic workflows</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Engineering Workflow -->
+    <section id="workflow" class="section">
+        <div class="container">
+            <h2 class="section-title">AI Engineering Workflow</h2>
+            <p class="section-intro">
+                Four stages of the Claude Code workflow used on real tickets: an isolated <code>/ticket</code> pipeline,
+                deterministic Node.js hooks, reviewers that do not grade their own work, and Playwright tests traced
+                to JSON requirements. This explorer runs entirely in the browser. It does not call an API.
+            </p>
+            <div class="workflow-shell">
+                <div class="workflow-tabs" id="workflow-tabs" role="tablist" aria-label="Workflow stages">
+                    <button class="workflow-tab" id="tab-ticket" type="button" role="tab" aria-selected="true" aria-controls="panel-ticket" tabindex="0">
+                        <span class="workflow-tab-kicker">01</span>
+                        <span class="workflow-tab-label">/ticket pipeline</span>
+                    </button>
+                    <button class="workflow-tab" id="tab-hooks" type="button" role="tab" aria-selected="false" aria-controls="panel-hooks" tabindex="-1">
+                        <span class="workflow-tab-kicker">02</span>
+                        <span class="workflow-tab-label">Safety hooks</span>
+                    </button>
+                    <button class="workflow-tab" id="tab-review" type="button" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
+                        <span class="workflow-tab-kicker">03</span>
+                        <span class="workflow-tab-label">Independent review</span>
+                    </button>
+                    <button class="workflow-tab" id="tab-trace" type="button" role="tab" aria-selected="false" aria-controls="panel-trace" tabindex="-1">
+                        <span class="workflow-tab-kicker">04</span>
+                        <span class="workflow-tab-label">Playwright traces</span>
+                    </button>
+                </div>
+
+                <div class="workflow-panel" id="panel-ticket" role="tabpanel" aria-labelledby="tab-ticket">
+                    <p class="panel-lead">
+                        <code>/ticket</code> opens a git worktree away from the main checkout, writes <code>PROGRESS.md</code>
+                        outside the chat, and syncs that file with git and Jira so a later session can cold-resume.
+                        Coding stays locked until a person approves. This page only simulates that state.
+                    </p>
+                    <div class="pipeline-layout">
+                        <div>
+                            <p id="ticket-log" class="ticket-log" data-tone="idle">Run /ticket to open an isolated worktree and write PROGRESS.md. Coding stays locked until a person approves.</p>
+                            <div class="gate-actions">
+                                <button class="wf-btn primary" id="ticket-start" type="button">Run /ticket</button>
+                                <button class="wf-btn approve" id="ticket-approve" type="button" disabled>Approve implementation</button>
+                                <button class="wf-btn" id="ticket-resume" type="button" disabled>Cold-resume from PROGRESS.md</button>
+                                <button class="wf-btn" id="ticket-reset" type="button">Reset</button>
+                            </div>
+                            <ol class="pipeline-steps">
+                                <li class="pipeline-step" id="step-worktree">
+                                    <span class="step-index">01</span>
+                                    <span class="step-copy">
+                                        <strong>Git worktree</strong>
+                                        <span class="step-detail">Separate checkout. The main working tree stays untouched.</span>
+                                    </span>
+                                    <span class="step-state" data-state="wait">Waiting</span>
+                                </li>
+                                <li class="pipeline-step" id="step-progress">
+                                    <span class="step-index">02</span>
+                                    <span class="step-copy">
+                                        <strong>PROGRESS.md</strong>
+                                        <span class="step-detail">External tracker, synced with git and Jira, for a cold resume.</span>
+                                    </span>
+                                    <span class="step-state" data-state="wait">Waiting</span>
+                                </li>
+                                <li class="pipeline-step" id="step-approval">
+                                    <span class="step-index">03</span>
+                                    <span class="step-copy">
+                                        <strong>Human approval</strong>
+                                        <span class="step-detail">Explicit gate. The agent does not start coding before this.</span>
+                                    </span>
+                                    <span class="step-state" data-state="wait">Waiting</span>
+                                </li>
+                                <li class="pipeline-step" id="step-coding">
+                                    <span class="step-index">04</span>
+                                    <span class="step-copy">
+                                        <strong>Code on the branch</strong>
+                                        <span class="step-detail">Unlocked only after approval, and only on the ticket branch.</span>
+                                    </span>
+                                    <span class="step-state" data-state="locked">Locked</span>
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="file-frame">
+                            <div class="file-chip"><span>PROGRESS.md</span><span>Outside the chat</span></div>
+                            <pre id="progress-doc" class="code-block"># PROGRESS.md
+status: empty
+jira: (none)
+git: (none)
+worktree: (none)
+approval: (none)
+resume: a new session reads this file, not the chat</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-panel" id="panel-hooks" role="tabpanel" aria-labelledby="tab-hooks" hidden>
+                    <p class="panel-lead">
+                        Node.js <code>PreToolUse</code> and <code>Stop</code> hooks (<code>guard-git.js</code>,
+                        <code>guard-aws.js</code>, <code>progress-stop.js</code>) allow or block before the tool runs,
+                        or before the session ends. The same command always gets the same verdict. Pick one to test it.
+                        Nothing here executes git or AWS.
+                    </p>
+                    <div class="selectable" id="guard-demo">
+                        <div class="sr-only" data-live aria-live="polite"></div>
+                        <h3 class="group-label">guard-git.js · PreToolUse</h3>
+                        <div class="option-list">
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="push">
+                                <span>
+                                    <span class="scenario-title">Push the branch</span>
+                                    <code class="scenario-cmd">git push origin HEAD</code>
+                                </span>
+                            </label>
+                            <article class="detail tone-block" data-for="push" data-announce="Blocked by guard-git.js on PreToolUse. git push is rejected before it runs. Publishing stays with a person.">
+                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
+                                <p>Push is rejected before git runs. Publishing the branch stays with a person.</p>
+                            </article>
+
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="commit-main">
+                                <span>
+                                    <span class="scenario-title">Commit on main</span>
+                                    <code class="scenario-cmd">git commit -m "update report"</code>
+                                    <span class="scenario-context">Current branch: main</span>
+                                </span>
+                            </label>
+                            <article class="detail tone-block" data-for="commit-main" data-announce="Blocked by guard-git.js on PreToolUse. A commit on main is rejected. Work stays on the ticket worktree.">
+                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
+                                <p>A commit on main is rejected. Work happens on the isolated ticket branch, not on main.</p>
+                            </article>
+
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="claude-path">
+                                <span>
+                                    <span class="scenario-title">Commit .claude/</span>
+                                    <code class="scenario-cmd">git add .claude/settings.local.json</code>
+                                </span>
+                            </label>
+                            <article class="detail tone-block" data-for="claude-path" data-announce="Blocked by guard-git.js on PreToolUse. Paths under .claude/ cannot be committed.">
+                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
+                                <p>Paths under <code>.claude/</code> are rejected. Local agent settings stay out of the repository.</p>
+                            </article>
+
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="scoped-edit">
+                                <span>
+                                    <span class="scenario-title">Scoped edit on the ticket branch</span>
+                                    <code class="scenario-cmd">edit src/main/java/payments/ContestedReturnReport.java</code>
+                                    <span class="scenario-context">Branch: ticket/example-1042 (illustrative)</span>
+                                </span>
+                            </label>
+                            <article class="detail tone-allow" data-for="scoped-edit" data-announce="Allowed. guard-git.js does not block a scoped edit on the ticket branch. It is not a push, not main, and not .claude/.">
+                                <p class="verdict-kicker"><span class="verdict-label allow">Allowed</span><span class="hook-name">guard-git.js</span><span class="hook-event">PreToolUse</span></p>
+                                <p>A scoped source edit on the ticket branch is allowed. It is not a push, not a commit to main, and not a path under <code>.claude/</code>.</p>
+                            </article>
+                        </div>
+
+                        <h3 class="group-label">guard-aws.js · PreToolUse</h3>
+                        <div class="option-list">
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="aws-mutate">
+                                <span>
+                                    <span class="scenario-title">AWS or infrastructure mutation</span>
+                                    <code class="scenario-cmd">terraform apply -auto-approve</code>
+                                </span>
+                            </label>
+                            <article class="detail tone-block" data-for="aws-mutate" data-announce="Blocked by guard-aws.js on PreToolUse. AWS and infrastructure mutations are rejected before they run.">
+                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">guard-aws.js</span><span class="hook-event">PreToolUse</span></p>
+                                <p>AWS and infrastructure mutations, including a Terraform apply, are rejected before the command runs.</p>
+                            </article>
+                        </div>
+
+                        <h3 class="group-label">Test commands · not a publish or an infra change</h3>
+                        <div class="option-list">
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="run-tests">
+                                <span>
+                                    <span class="scenario-title">Run Playwright tests</span>
+                                    <code class="scenario-cmd">npx playwright test</code>
+                                </span>
+                            </label>
+                            <article class="detail tone-allow" data-for="run-tests" data-announce="Allowed. Test commands such as Playwright and JUnit are not blocked. They are not a push and not an infrastructure change.">
+                                <p class="verdict-kicker"><span class="verdict-label allow">Allowed</span><span class="hook-event">PreToolUse</span></p>
+                                <p>Test commands such as Playwright and JUnit are allowed. They do not publish commits and they do not change infrastructure.</p>
+                            </article>
+                        </div>
+
+                        <h3 class="group-label">progress-stop.js · Stop</h3>
+                        <div class="option-list">
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="stop-stale">
+                                <span>
+                                    <span class="scenario-title">Stop with a stale tracker</span>
+                                    <code class="scenario-cmd">stop session</code>
+                                    <span class="scenario-context">PROGRESS.md is behind the latest git state</span>
+                                </span>
+                            </label>
+                            <article class="detail tone-block" data-for="stop-stale" data-announce="Blocked by progress-stop.js on Stop. The session cannot end until PROGRESS.md matches git and Jira.">
+                                <p class="verdict-kicker"><span class="verdict-label block">Blocked</span><span class="hook-name">progress-stop.js</span><span class="hook-event">Stop</span></p>
+                                <p>The Stop hook will not end the session until <code>PROGRESS.md</code> matches git and Jira. Otherwise the next session cannot cold-resume.</p>
+                            </article>
+
+                            <label class="option">
+                                <input type="radio" name="hook-scenario" value="stop-synced">
+                                <span>
+                                    <span class="scenario-title">Stop after the tracker is synced</span>
+                                    <code class="scenario-cmd">stop session</code>
+                                    <span class="scenario-context">PROGRESS.md matches git and Jira</span>
+                                </span>
+                            </label>
+                            <article class="detail tone-allow" data-for="stop-synced" data-announce="Allowed by progress-stop.js on Stop. PROGRESS.md matches git and Jira, so the session can end and a later one can cold-resume.">
+                                <p class="verdict-kicker"><span class="verdict-label allow">Allowed</span><span class="hook-name">progress-stop.js</span><span class="hook-event">Stop</span></p>
+                                <p>The tracker matches git and Jira, including when the recorded state is still "waiting on approval." The session can end. The next one reads <code>PROGRESS.md</code> and continues.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-panel" id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+                    <p class="panel-lead">
+                        The builder writes the change, then stops. Review starts in a fresh context, so the builder never
+                        grades its own work. <code>verify-mechanical.js</code> is a deterministic Node script, not a model.
+                        The diff below is an illustration, not a Federal Reserve commit.
+                    </p>
+                    <ol class="handoff">
+                        <li>
+                            <strong>Builder</strong>
+                            <span>Writes the change in the worktree. Does not grade it.</span>
+                        </li>
+                        <li>
+                            <strong>Fresh context</strong>
+                            <span>Reviewers do not inherit the builder's chat.</span>
+                        </li>
+                        <li>
+                            <strong>Review</strong>
+                            <span>Spec, security, parity, then a deterministic script.</span>
+                        </li>
+                    </ol>
+                    <div class="review-layout">
+                        <div class="review-diff">
+                            <h3>Example diff</h3>
+                            <p class="diff-note">Illustrative branch <code>ticket/example-1042</code>. Not from a Federal Reserve repository.</p>
+                            <pre class="code-block">src/main/java/payments/ContestedReturnReport.java
++ include contested returns the report used to skip
+
+pom.xml
++ org.apache.commons:commons-lang3
+
+src/main/resources/application.yml
++ oauth2 client registration
+
+src/test/java/payments/ContestedReturnReportTest.java
++ the contested return appears in the report
+  no test for an unauthenticated caller</pre>
+                        </div>
+                        <div class="selectable" id="review-demo">
+                            <div class="sr-only" data-live aria-live="polite"></div>
+                            <div class="option-list" role="radiogroup" aria-label="Independent reviewers">
+                                <label class="option">
+                                    <input type="radio" name="reviewer" value="spec">
+                                    <span>
+                                        <span class="scenario-title">code-review-spec</span>
+                                        <span class="scenario-context">Fresh context. Diff against the approved spec.</span>
+                                    </span>
+                                </label>
+                                <article class="detail" data-for="spec" data-announce="code-review-spec, fresh context. The report change matches the ticket. The OAuth client registration is not in the spec and would be sent back.">
+                                    <h3>code-review-spec</h3>
+                                    <p>Reads the approved ticket and the diff from a fresh context. Checks that the change does what was asked, and that extra behavior was not folded in after approval.</p>
+                                    <p><strong>Example finding:</strong> the report query matches the contested-return gap. The new OAuth client registration is not in the spec, so that part would be sent back.</p>
+                                </article>
+
+                                <label class="option">
+                                    <input type="radio" name="reviewer" value="appsec">
+                                    <span>
+                                        <span class="scenario-title">security-reviewer / appsec-review</span>
+                                        <span class="scenario-context">Trust boundaries, dependencies, config, negative tests.</span>
+                                    </span>
+                                </label>
+                                <article class="detail" data-for="appsec" data-announce="security-reviewer and appsec-review, fresh context. Checks trust boundaries, dependencies, config, and missing negative security tests against OWASP ASVS, CWE Top 25, OWASP Top 10, and NIST SSDF.">
+                                    <h3>security-reviewer / appsec-review</h3>
+                                    <p>Fresh context. Reviews the diff for trust boundaries, dependencies, configuration, and missing negative security tests.</p>
+                                    <p class="standards-label">Checked against</p>
+                                    <div class="project-tech">
+                                        <span class="tech-tag">OWASP ASVS</span>
+                                        <span class="tech-tag">CWE Top 25</span>
+                                        <span class="tech-tag">OWASP Top 10</span>
+                                        <span class="tech-tag">NIST SSDF</span>
+                                    </div>
+                                    <ul>
+                                        <li>Trust boundary: <code>application.yml</code> adds an OAuth client. Confirm it cannot widen access.</li>
+                                        <li>Dependency: <code>commons-lang3</code> is new and gets the same review as product code.</li>
+                                        <li>Tests: the new test covers the happy path only. A negative test for an unauthenticated caller is missing.</li>
+                                    </ul>
+                                </article>
+
+                                <label class="option">
+                                    <input type="radio" name="reviewer" value="parity">
+                                    <span>
+                                        <span class="scenario-title">parity-checker</span>
+                                        <span class="scenario-context">Ticket, PROGRESS.md, and the diff still agree.</span>
+                                    </span>
+                                </label>
+                                <article class="detail" data-for="parity" data-announce="parity-checker. The ticket, PROGRESS.md, and the diff must describe the same work. The OAuth registration has no line in the tracker.">
+                                    <h3>parity-checker</h3>
+                                    <p>Checks that the ticket, <code>PROGRESS.md</code>, and the diff still describe the same work. Drift between those artifacts fails the check.</p>
+                                    <p><strong>Example finding:</strong> the tracker records the contested-return report. The OAuth registration has no matching line. Parity fails until that scope is explained or removed.</p>
+                                </article>
+
+                                <label class="option">
+                                    <input type="radio" name="reviewer" value="mechanical">
+                                    <span>
+                                        <span class="scenario-title">verify-mechanical.js</span>
+                                        <span class="scenario-context">Deterministic script. Same diff, same result.</span>
+                                    </span>
+                                </label>
+                                <article class="detail" data-for="mechanical" data-announce="verify-mechanical.js is a Node script, not a model. The same diff always produces the same result. Judgment stays with the reviewers.">
+                                    <h3>verify-mechanical.js</h3>
+                                    <p>A Node script, not a model. It does not interpret the ticket. Given the same diff, it returns the same result every time. It runs beside the reviewers so a mechanical check is not left to a prompt.</p>
+                                    <p><strong>Example result:</strong> the script finished. Running it again on this diff does not change the outcome. Judgment stays with the reviewers above.</p>
+                                </article>
+                            </div>
+                            <p class="panel-placeholder">Select a reviewer. The builder is not in this list.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workflow-panel" id="panel-trace" role="tabpanel" aria-labelledby="tab-trace" hidden>
+                    <p class="panel-lead">
+                        A business use case is written as structured JSON. The Playwright test uses the same id, so a
+                        regression traces back to the requirement. These three cases illustrate that shape. They are
+                        not files from a bank repository.
+                    </p>
+                    <div class="selectable" id="trace-demo">
+                        <div class="sr-only" data-live aria-live="polite"></div>
+                        <div class="option-list option-list-row" role="radiogroup" aria-label="Business use cases">
+                            <label class="option">
+                                <input type="radio" name="usecase" value="cpa" checked>
+                                <span class="scenario-title">Activation request</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="usecase" value="fedwire">
+                                <span class="scenario-title">Missed Fedwire payment</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="usecase" value="returns">
+                                <span class="scenario-title">Contested return</span>
+                            </label>
+                        </div>
+
+                        <article class="detail" data-for="cpa" data-announce="Use case UC-CPA-01. Accept a Creditor Payment Activation Request. The JSON id matches the Playwright test title.">
+                            <div class="trace-columns">
+                                <div>
+                                    <h3>Use case</h3>
+                                    <p class="trace-id">UC-CPA-01</p>
+                                    <p>An operations user submits a valid ISO 20022 Creditor Payment Activation Request. The request is accepted, and exactly one payment record exists.</p>
+                                </div>
+                                <div>
+                                    <h3>JSON requirements</h3>
+                                    <pre class="code-block">{
+  "id": "UC-CPA-01",
+  "title": "Accept a Creditor Payment Activation Request",
+  "actor": "Operations user",
+  "preconditions": [
+    "User is authenticated",
+    "Request is a valid ISO 20022 Creditor Payment Activation Request"
+  ],
+  "steps": [
+    "Submit the activation request",
+    "Open the payment record"
+  ],
+  "expect": [
+    "The request is accepted",
+    "A single payment record exists"
+  ]
+}</pre>
+                                </div>
+                                <div>
+                                    <h3>Playwright test</h3>
+                                    <pre class="code-block">test("UC-CPA-01 Accept a Creditor Payment Activation Request")
+
+precondition  User is authenticated
+precondition  Valid ISO 20022 Creditor Payment Activation Request
+step          Submit the activation request
+step          Open the payment record
+expect        The request is accepted
+expect        A single payment record exists</pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="detail" data-for="fedwire" data-announce="Use case UC-FEDWIRE-02. A proactive control flags a Fedwire payment that would have been missed. The JSON id matches the Playwright test title.">
+                            <div class="trace-columns">
+                                <div>
+                                    <h3>Use case</h3>
+                                    <p class="trace-id">UC-FEDWIRE-02</p>
+                                    <p>A Fedwire payment would have been missed. The proactive control flags it, and the flag identifies that payment.</p>
+                                </div>
+                                <div>
+                                    <h3>JSON requirements</h3>
+                                    <pre class="code-block">{
+  "id": "UC-FEDWIRE-02",
+  "title": "Proactive control flags a Fedwire payment that would have been missed",
+  "actor": "Operations user",
+  "preconditions": [
+    "A Fedwire payment is at risk of being missed",
+    "The proactive control is enabled"
+  ],
+  "steps": [
+    "Run the proactive control for that payment",
+    "Open the control result"
+  ],
+  "expect": [
+    "The payment is flagged before it is missed",
+    "The flag identifies the payment"
+  ]
+}</pre>
+                                </div>
+                                <div>
+                                    <h3>Playwright test</h3>
+                                    <pre class="code-block">test("UC-FEDWIRE-02 Proactive control flags a Fedwire payment that would have been missed")
+
+precondition  A Fedwire payment is at risk of being missed
+precondition  The proactive control is enabled
+step          Run the proactive control for that payment
+step          Open the control result
+expect        The payment is flagged before it is missed
+expect        The flag identifies the payment</pre>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="detail" data-for="returns" data-announce="Use case UC-RETURN-03. A contested return is present on the report. The JSON id matches the Playwright test title.">
+                            <div class="trace-columns">
+                                <div>
+                                    <h3>Use case</h3>
+                                    <p class="trace-id">UC-RETURN-03</p>
+                                    <p>A contested return that used to be omitted is generated onto the report. The reporting gap for that return is closed.</p>
+                                </div>
+                                <div>
+                                    <h3>JSON requirements</h3>
+                                    <pre class="code-block">{
+  "id": "UC-RETURN-03",
+  "title": "Contested return is present on the report",
+  "actor": "Operations user",
+  "preconditions": [
+    "A contested return exists",
+    "That return was omitted from the report before the fix"
+  ],
+  "steps": [
+    "Generate the contested return report",
+    "Find the return on the report"
+  ],
+  "expect": [
+    "The contested return is listed",
+    "The reporting gap for that return is closed"
+  ]
+}</pre>
+                                </div>
+                                <div>
+                                    <h3>Playwright test</h3>
+                                    <pre class="code-block">test("UC-RETURN-03 Contested return is present on the report")
+
+precondition  A contested return exists
+precondition  That return was omitted before the fix
+step          Generate the contested return report
+step          Find the return on the report
+expect        The contested return is listed
+expect        The reporting gap for that return is closed</pre>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -115,11 +593,11 @@
                     <h3>Languages & Frameworks</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
                         <span class="skill-tag">Python</span>
                         <span class="skill-tag">SQL</span>
                         <span class="skill-tag">JavaScript</span>
                         <span class="skill-tag">Shell Scripting</span>
-                        <span class="skill-tag">AI/LLM Tools</span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -138,6 +616,7 @@
                     <div class="skill-tags">
                         <span class="skill-tag">SailPoint</span>
                         <span class="skill-tag">OAuth 2.0</span>
+                        <span class="skill-tag">GitLab Advanced SAST</span>
                         <span class="skill-tag">Vulnerability Management</span>
                         <span class="skill-tag">AWS Inspector</span>
                     </div>
@@ -146,7 +625,7 @@
                     <h3>Databases & Tools</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Oracle</span>
-                        <span class="skill-tag">JIRA</span>
+                        <span class="skill-tag">Jira</span>
                         <span class="skill-tag">Bitbucket</span>
                         <span class="skill-tag">JUnit</span>
                         <span class="skill-tag">Selenium</span>
@@ -157,6 +636,7 @@
                     <div class="skill-tags">
                         <span class="skill-tag">Test Automation</span>
                         <span class="skill-tag">JUnit5</span>
+                        <span class="skill-tag">Playwright</span>
                         <span class="skill-tag">Cucumber</span>
                         <span class="skill-tag">API Testing</span>
                     </div>
@@ -169,6 +649,13 @@
                         <span class="skill-tag cert">Linux Essentials (LPI)</span>
                     </div>
                 </div>
+                <div class="skill-category">
+                    <h3>AI Engineering</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Claude Code</span>
+                        <span class="skill-tag">Agentic Workflows</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -178,14 +665,69 @@
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
             <div class="projects-grid">
-                <!-- Project 1: Database Data Dictionary -->
                 <div class="project-card featured">
-                    <div class="project-badge">Latest Project</div>
+                    <div class="project-badge">Payments</div>
+                    <h3>Production Payment Applications</h3>
+                    <p class="project-description">
+                        Production Java and Spring Boot payment applications, with Python, SQL, Docker, Maven,
+                        GitLab CI/CD, and AWS in the delivery path.
+                    </p>
+                    <div class="project-features">
+                        <h4>Key Accomplishments:</h4>
+                        <ul>
+                            <li>Updated payment applications for ISO 20022 Creditor Payment Activation Requests</li>
+                            <li>Built proactive controls that reduced missed Fedwire payments</li>
+                            <li>Closed contested return reporting gaps</li>
+                        </ul>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">GitLab CI/CD</span>
+                        <span class="tech-tag">ISO 20022</span>
+                    </div>
+                    <div class="project-impact">
+                        <strong>Impact:</strong> Reduced missed Fedwire payments and closed contested return reporting gaps
+                        on the production payment applications.
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Security Dashboard and SAST Automation</h3>
+                    <p class="project-description">
+                        Replaced Fortify with GitLab Advanced SAST and put scan results in front of the people who
+                        need them, from CI through a stakeholder dashboard.
+                    </p>
+                    <div class="project-features">
+                        <h4>Key Accomplishments:</h4>
+                        <ul>
+                            <li>Replaced Fortify with GitLab Advanced SAST</li>
+                            <li>CI creates, updates, and cleans up Jira tickets from scan results</li>
+                            <li>SAST findings triaged for exploitability and false positives; proposed fixes reviewed before closure</li>
+                            <li>Security Dashboard shows highest-priority items, oldest open items, and findings per application</li>
+                        </ul>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">GitLab Advanced SAST</span>
+                        <span class="tech-tag">GitLab CI/CD</span>
+                        <span class="tech-tag">Jira</span>
+                    </div>
+                    <div class="project-impact">
+                        <strong>Impact:</strong> Scan findings stay current in Jira, and business stakeholders can see
+                        priority, age, and findings per application.
+                    </div>
+                </div>
+
+                <!-- Project 1: Database Data Dictionary -->
+                <div class="project-card">
                     <h3>Automated Database Data Dictionary Generator</h3>
                     <p class="project-description">
-                        Developed a standalone GitLab CI/CD pipeline that automatically generates comprehensive, 
-                        searchable HTML documentation for database schemas. The pipeline executes in Docker containers 
-                        and uses Python to extract metadata and create interactive documentation.
+                        Standalone GitLab CI/CD pipeline that generates a searchable HTML data dictionary for an Oracle
+                        database. The job runs in Docker and uses Python to extract metadata. Built as a Systems Application Analyst.
                     </p>
                     <div class="project-features">
                         <h4>Key Features:</h4>
@@ -212,22 +754,21 @@
                 </div>
 
                 <!-- Project 2: AWS Inspector Analyzer -->
-                <div class="project-card featured">
+                <div class="project-card">
                     <div class="project-badge">Security Tool</div>
                     <h3>AWS Inspector Vulnerability Analyzer</h3>
                     <p class="project-description">
-                        Built a comprehensive Streamlit application for analyzing AWS Inspector security findings 
-                        across multiple repositories, leveraging AI assistance for rapid development. The tool parses 
-                        JSON exports to identify common CVEs and streamlines the vulnerability review process.
+                        Streamlit application for AWS Inspector findings. It parses JSON exports, tracks CVE lifecycle
+                        across repositories, keeps a master CSV, and filters each run so new findings stand out.
                     </p>
                     <div class="project-features">
                         <h4>Key Features:</h4>
                         <ul>
-                            <li>JSON parsing of AWS Inspector findings</li>
-                            <li>Cross-repository CVE identification and tracking</li>
-                            <li>Master CSV functionality for historical reviews</li>
+                            <li>JSON export parsing of AWS Inspector findings</li>
+                            <li>Cross-repository CVE lifecycle tracking</li>
+                            <li>Master CSV for historical reviews</li>
+                            <li>Filtering that highlights new findings between runs</li>
                             <li>Annotation system for vulnerability notes</li>
-                            <li>Filtering to show only new findings</li>
                             <li>Excel-based workflow with automated formatting</li>
                         </ul>
                     </div>
@@ -273,49 +814,35 @@
                 <div class="project-card">
                     <h3>Automated Testing Framework</h3>
                     <p class="project-description">
-                        Transformed manual testing processes by developing comprehensive test automation that 
-                        eliminated regression testing for over 40 reports, significantly improving testing 
-                        efficiency and accuracy.
+                        Two generations of test automation. As a systems analyst, manual regression for 40+ reports
+                        was replaced with Java, Cucumber, and Selenium. As a software engineer, API tests and
+                        Playwright regression tests were added to CI/CD.
                     </p>
                     <div class="project-features">
                         <h4>Key Accomplishments:</h4>
                         <ul>
-                            <li>Built automation framework using Java, Cucumber, and Selenium</li>
-                            <li>Integrated automated API tests into CI/CD pipelines</li>
-                            <li>Leveraged JUnit5 within Docker containers</li>
-                            <li>Ensured rigorous testing before deployment</li>
+                            <li>Eliminated manual regression for 40+ reports with Java, Cucumber, and Selenium</li>
+                            <li>Integrated automated API tests into CI/CD with JUnit5 and Docker</li>
+                            <li>Added Playwright regression testing to CI/CD, driven by structured requirements</li>
                         </ul>
                     </div>
                     <div class="project-tech">
                         <span class="tech-tag">Java</span>
                         <span class="tech-tag">JUnit5</span>
+                        <span class="tech-tag">Playwright</span>
                         <span class="tech-tag">Cucumber</span>
                         <span class="tech-tag">Selenium</span>
                         <span class="tech-tag">Docker</span>
                     </div>
                 </div>
 
-                <!-- Project 5: Payment System Enhancement -->
-                <div class="project-card">
-                    <h3>ISO 20022 Payment Application Upgrade</h3>
-                    <p class="project-description">
-                        Updated critical payment applications to comply with ISO 20022 standards for Creditor 
-                        Payment Activation Requests, ensuring regulatory compliance and system modernization.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">ISO 20022</span>
-                        <span class="tech-tag">Financial Systems</span>
-                    </div>
-                </div>
-
-                <!-- Project 6: Failover Implementation -->
+                <!-- Failover Implementation -->
                 <div class="project-card award">
                     <div class="project-badge award-badge">President's Award</div>
                     <h3>High-Availability Failover System</h3>
                     <p class="project-description">
-                        Implemented fail-over procedures that achieved 99.9% uptime and established the 
-                        application's first functioning contingency site in its 30-year history.
+                        Designed high-availability failover procedures that achieved 99.9% uptime and the
+                        application's first working contingency site in 30 years.
                     </p>
                     <div class="project-impact">
                         <strong>Recognition:</strong> Received the President's Award for this critical 
@@ -346,13 +873,24 @@
                             <span class="timeline-date">2022 - Present</span>
                         </div>
                         <ul class="timeline-details">
-                            <li>Craft robust, scalable Java applications for mission-critical payment systems</li>
-                            <li>Implemented CAIA user authentication using SailPoint and OAuth 2.0 for 20,000+ users</li>
-                            <li>Integrated automated API tests into CI/CD pipelines using JUnit5 and Docker</li>
-                            <li>Updated payment applications to comply with ISO 20022 standards</li>
-                            <li>Lead development efforts, provide mentorship, and deliver high-quality solutions</li>
-                            <li>Produce comprehensive technical documentation for enhanced transparency</li>
+                            <li>Build production payment applications with Java and Spring Boot, Python, SQL, Docker, Maven, GitLab CI/CD, and AWS</li>
+                            <li>Updated payment applications for ISO 20022 Creditor Payment Activation Requests</li>
+                            <li>Built proactive controls that reduced missed Fedwire payments</li>
+                            <li>Closed contested return reporting gaps</li>
+                            <li>Implemented SailPoint and OAuth 2.0 authentication for 20,000+ users</li>
+                            <li>Integrated automated API tests (JUnit5, Docker) and Playwright regression testing into CI/CD</li>
                         </ul>
+                        <div class="timeline-focus">
+                            <h4>Application Security Champion</h4>
+                            <p class="timeline-note">Held with the software engineering role.</p>
+                            <ul class="timeline-details">
+                                <li>Replaced Fortify with GitLab Advanced SAST</li>
+                                <li>Automated Jira ticket creation, updates, and cleanup in CI from scan results</li>
+                                <li>Triages SAST findings for exploitability and false positives, and reviews proposed fixes before closure</li>
+                                <li>Built a Security Dashboard for business stakeholders showing highest-priority items, oldest open items, and findings per application</li>
+                                <li>Built a Streamlit AWS Inspector vulnerability analyzer: JSON export parsing, cross-repository CVE lifecycle tracking, a master CSV, and filtering that highlights new findings between runs</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
 
@@ -366,10 +904,10 @@
                             <span class="timeline-date">2016 - 2022</span>
                         </div>
                         <ul class="timeline-details">
-                            <li>Received President's Award for implementing fail-over procedures achieving 99.9% uptime</li>
-                            <li>Transformed testing with automation, eliminating manual regression for 40+ reports</li>
+                            <li>Designed high-availability failover procedures achieving 99.9% uptime and the application's first working contingency site in 30 years (2020 President's Award)</li>
+                            <li>Eliminated manual regression for 40+ reports with automated testing in Java, Cucumber, and Selenium</li>
+                            <li>Built an automated, searchable Oracle Database Data Dictionary Generator with GitLab CI/CD, Docker, and Python</li>
                             <li>Enhanced application monitoring with integrated troubleshooting steps in alerts</li>
-                            <li>Excelled in troubleshooting, debugging, and technical documentation</li>
                         </ul>
                     </div>
                 </div>
@@ -496,7 +1034,6 @@
                     <p class="education-degree">Information Technology</p>
                     <p class="education-school">Liberty University</p>
                     <p class="education-location">Lynchburg, VA</p>
-                    <p class="completion">Expected 2027</p>
                 </div>
                 <div class="education-card">
                     <div class="education-icon">🎓</div>
@@ -556,7 +1093,7 @@
                         <h3>Email</h3>
                         <p>clark0384@gmail.com</p>
                     </a>
-                    <a href="https://linkedin.com/in/pcclark" target="_blank" class="contact-card">
+                    <a href="https://linkedin.com/in/pcclark" target="_blank" rel="noopener noreferrer" class="contact-card">
                         <div class="contact-icon">💼</div>
                         <h3>LinkedIn</h3>
                         <p>Connect with me</p>
@@ -565,6 +1102,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
