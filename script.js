@@ -2,16 +2,21 @@
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
+function setMenuOpen(open) {
+    navMenu.classList.toggle('active', open);
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
 hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    hamburger.classList.toggle('active');
+    setMenuOpen(!navMenu.classList.contains('active'));
 });
 
 // Close mobile menu when clicking on a link
 document.querySelectorAll('.nav-menu a').forEach(link => {
     link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
+        setMenuOpen(false);
     });
 });
 
@@ -31,28 +36,24 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
+// Subtle scroll reveal. Skipped when the reader prefers reduced motion.
+const revealReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!revealReduce) {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
+    document.querySelectorAll('.project-card, .timeline-item, .education-card, .award-card, .highlight-card').forEach(el => {
+        el.classList.add('reveal');
+        el.addEventListener('focusin', () => el.classList.add('is-visible'));
+        revealObserver.observe(el);
     });
-}, observerOptions);
-
-// Observe all project cards and timeline items
-document.querySelectorAll('.project-card, .timeline-item, .education-card, .award-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(30px)';
-    el.style.transition = 'all 0.6s ease';
-    observer.observe(el);
-});
+}
 
 // Smooth scroll for anchor links (fallback for older browsers)
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -126,6 +127,70 @@ document.querySelector('.footer p').innerHTML =
 // Add loading animation
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
+});
+
+const skillStatus = document.getElementById('skill-status');
+const filterTargets = document.querySelectorAll('.filter-target');
+let activeSkill = '';
+
+function skillName(button) {
+    return (button.getAttribute('data-skill') || button.textContent).trim();
+}
+
+function applySkillFilter(skill, label) {
+    activeSkill = skill;
+    const filtering = skill.length > 0;
+    document.body.classList.toggle('is-filtering', filtering);
+    let count = 0;
+    filterTargets.forEach(target => {
+        const hit = filtering && target.innerText.toLowerCase().includes(skill.toLowerCase());
+        target.classList.toggle('is-match', hit);
+        target.classList.toggle('is-dim', filtering && !hit);
+        if (hit) {
+            count += 1;
+            const details = target.querySelector('details');
+            if (details) details.open = true;
+        }
+    });
+    document.querySelectorAll('.skill-tag, .tech-tag').forEach(button => {
+        button.setAttribute('aria-pressed', filtering && skillName(button).toLowerCase() === skill.toLowerCase() ? 'true' : 'false');
+    });
+    if (!skillStatus) return;
+    if (!filtering) {
+        skillStatus.textContent = 'Select a skill to highlight the roles and projects that name it.';
+        return;
+    }
+    const named = label && label.toLowerCase() !== skill.toLowerCase()
+        ? label + ' highlights items that name ' + skill
+        : skill + ' is named';
+    skillStatus.textContent = count
+        ? named + ' in ' + count + (count === 1 ? ' item' : ' items') + ' on this page.'
+        : 'Nothing on this page names ' + skill + '.';
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'skill-clear';
+    clear.textContent = 'Clear';
+    clear.addEventListener('click', () => applySkillFilter('', ''));
+    skillStatus.appendChild(document.createTextNode(' '));
+    skillStatus.appendChild(clear);
+}
+
+document.querySelectorAll('.skill-tag, .tech-tag').forEach(button => {
+    button.addEventListener('click', () => {
+        const name = skillName(button);
+        const label = button.textContent.trim();
+        applySkillFilter(activeSkill.toLowerCase() === name.toLowerCase() ? '' : name, label);
+    });
+});
+
+// One workflow step open at a time. Close the others before the clicked step toggles.
+document.querySelectorAll('.practice summary').forEach((summary) => {
+    summary.addEventListener('click', () => {
+        const item = summary.parentElement;
+        document.querySelectorAll('.practice').forEach((other) => {
+            if (other !== item) other.removeAttribute('open');
+        });
+    });
 });
 
 // Console message for recruiters
